@@ -7,21 +7,24 @@
 
 import SwiftUI
 
-struct HigherCard: View {
+struct HighCardView: View {
     @State var playerCard:String = "card2"
     @State var cpuCard:String = "card3"
     @State var playerScore:Int = 0
     @State var cpuScore:Int = 0
     
-    func dealCards() {
-        print("Deal pressed")
-//        Randomize cards
-        var playerValue = Int.random(in: 2...14)
-        var cpuValue = Int.random(in: 2...14)
-//        Update card images
+    func dealCards(firstRound initial: Bool = false) {
+        // Randomize cards
+        let playerValue = Int.random(in: 2...14)
+        let cpuValue = Int.random(in: 2...14)
+        
+        // Update card images
         playerCard = "card" + String(playerValue)
         cpuCard = "card" + String(cpuValue)
-//        Calculate scores
+        
+        // Calculate scores
+        if (initial) { return }
+        
         if (playerValue > cpuValue) {
             playerScore += 1
         } else if (playerValue < cpuValue) {
@@ -30,24 +33,12 @@ struct HigherCard: View {
     }
     
     var body: some View {
-        VStack(spacing: 60) {
-            Image("logo")
+        VStack(spacing: 50) {
+            Image("cardwarslogo")
             
             HStack(spacing: 50) {
-                Image(playerCard)
-                Image(cpuCard)
-            }
-
-            Button {
-                dealCards()
-            } label: {
-                Image("button")
-            }
-            
-            HStack {
-                Spacer()
-                
                 VStack(spacing: 20) {
+                    Image(playerCard)
                     Text("Player")
                         .font(.headline)
                         .padding(.bottom, 10)
@@ -55,28 +46,32 @@ struct HigherCard: View {
                         .font(.largeTitle)
                 }
                 
-                Spacer()
-                
                 VStack(spacing: 20) {
+                    Image(cpuCard)
                     Text("CPU")
                         .font(.headline)
                         .padding(.bottom, 10)
                     Text(String(cpuScore))
                         .font(.largeTitle)
                 }
-                
-                Spacer()
             }
-            .foregroundStyle(.white)
-            
+
+            Button {
+                dealCards()
+            } label: {
+                Image("button")
+            }
         }
         .background {
             Image("background-plain")
         }
         .padding()
+        .onAppear() {
+            dealCards(firstRound: true)
+        }
     }
 }
 
 #Preview {
-    HigherCard()
+    HighCardView()
 }
